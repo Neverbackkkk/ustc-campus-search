@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.runtime/
+data/raw/
+data/index/
+*.tmp
+
+.env*
+logs/
+results/
+report/
+docs/
+*.log
+*.zip
+data/processed/*
+!data/processed/documents.jsonl

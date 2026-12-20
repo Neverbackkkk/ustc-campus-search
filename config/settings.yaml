@@ -1,0 +1,14 @@
+agent: USTCCourseDocumentSearch
+delay_seconds: 1.5
+timeout_seconds: 8
+max_bytes: 12582912
+max_depth: 7
+hbase:
+  host: 127.0.0.1
+  port: 9090
+  table: ustc_campus_search_demo
+search:
+  k1: 1.5
+  b: 0.75
+  title_weight: 2.0
+  page_size: 10

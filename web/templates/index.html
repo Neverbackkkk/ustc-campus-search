@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block main %}
+{% if not result %}
+<h1 class="brand">{% include 'logo.html' %}校园文件搜索</h1>
+{% else %}
+<h1 class="sr">“{{ q }}”的搜索结果</h1>
+{% endif %}
+<form action="/" method="get" class="finder" role="search">
+  <div class="line">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 5 5"/></svg>
+    <input name="q" value="{{ q }}" aria-label="搜索关键词" placeholder="输入关键词" maxlength="120" required autocomplete="off">
+    <button type="button" class="clear" aria-label="清空关键词" hidden>×</button>
+    <button type="submit" class="go">搜索</button>
+  </div>
+  <div class="filters">
+    <label><select name="source" aria-label="来源"><option value="">全部来源</option>{% for s in sources %}<option value="{{s}}" {{ 'selected' if s==source }}>{{ s }}</option>{% endfor %}</select></label>
+    <label><select name="kind" aria-label="格式"><option value="">全部格式</option>{% for t in types %}<option value="{{ t }}" {{ 'selected' if t==kind }}>{{ '网页' if t=='html' else t|upper }}</option>{% endfor %}</select></label>
+    {% if source or kind %}<a class="reset" href="{{ url_for('home',q=q) }}">重置筛选</a>{% endif %}
+  </div>
+</form>
+{% if result %}
+<div class="summary"><span>找到 <b>{{ '{:,}'.format(result.total) }}</b> 条结果</span><span>{{ mode }} · {{ result.elapsed_ms|round(1) }} 毫秒</span></div>
+<section aria-label="检索结果" class="listing">
+{% for item in result['items'] %}
+<article>
+  <div class="format {{ item.file_type }}" aria-label="{{item.file_type|upper}}">
+    <svg viewBox="0 0 36 44" aria-hidden="true"><path d="M5 1h16l13 13v25q0 4-4 4H5q-4 0-4-4V5q0-4 4-4Z" fill="currentColor" opacity=".09"/><path d="M5 1h16l13 13v25q0 4-4 4H5q-4 0-4-4V5q0-4 4-4ZM21 1v10q0 3 3 3h10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>
+    <b>{{ '网页' if item.file_type=='html' else item.file_type|upper }}</b>
+  </div>
+  <div class="entry">
+    <h2><a class="title" href="{{ item.file_url or item.page_url }}" target="_blank" rel="noopener noreferrer">{{ item.title }}<svg viewBox="0 0 16 16" width="15" height="15" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a></h2>
+    <div class="info"><span>{{ item.source_name }}</span>{% if item.publish_date %}<time>{{ item.publish_date }}</time>{% endif %}
+      {% if item.file_url and item.page_url!=item.file_url %}<a href="{{ item.page_url }}" target="_blank" rel="noopener noreferrer">来源页</a>{% endif %}
+    </div>
+    <p class="snippet">{{ item.snippet }}</p>
+    {% if item.missing %}<small>部分匹配，未命中“{{ item.missing|join('”“') }}”</small>{% endif %}
+  </div>
+</article>
+{% else %}<div class="empty"><h2>{{ '该页没有结果' if result.total else '没有找到匹配的文件' }}</h2><p>可以缩短关键词，或清除来源和格式筛选。</p><a href="{{ url_for('home',q=q) if source or kind or result.page>1 else '/' }}">返回搜索</a></div>{% endfor %}
+</section>
+{% if result.pages > 1 %}<nav class="pager" aria-label="分页">
+{% if result.page > 1 %}<a href="{{ url_for('home',q=q,page=result.page-1,source=source,kind=kind) }}">上一页</a>{% endif %}
+<span>{{ result.page }} / {{ result.pages }}</span>
+{% if result.page < result.pages %}<a href="{{ url_for('home',q=q,page=result.page+1,source=source,kind=kind) }}">下一页</a>{% endif %}
+</nav>{% endif %}
+{% endif %}
+{% endblock %}

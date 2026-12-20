@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block main %}
+<div class="empty">
+<h1>{{ code }} · {{ '搜索服务暂不可用' if code==503 else '无法打开此页面' }}</h1>
+<p>{{ message }}</p>
+{% if code==503 %}<a href="{{ request.full_path }}">重新尝试</a>　{% endif %}<a href="/">返回搜索</a>
+</div>
+{% endblock %}

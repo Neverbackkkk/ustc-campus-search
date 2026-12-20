@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if q %}{{ q }} · {% endif %}USTC 校园文件搜索</title>
+<link rel="stylesheet" href="{{ url_for('static',filename='search.css',v='pine2') }}">
+<script src="{{ url_for('static',filename='search.js',v='pine2') }}" defer></script>
+</head>
+<body class="{{ 'results' if result or code else 'landing' }}">
+{% if result or code %}
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="校园文件搜索首页">
+      {% include 'logo.html' %}
+      校园文件搜索
+    </a>
+  </div>
+</header>
+{% endif %}
+<main class="wrap">{% block main %}{% endblock %}</main>
+</body>
+</html>
