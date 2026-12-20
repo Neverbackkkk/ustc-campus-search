@@ -2,11 +2,11 @@
 
 [在线演示](https://neverbackkkk.github.io/ustc-campus-search-demo/index.html?v=2)
 
-输入关键词，按来源和格式筛选，点标题打开学校官网原文。这个版本收录了 10 份校内资料的标题、链接和简短摘要，可以试试“学生医疗报销”“校园网络使用”或“数学培养方案”。
+输入关键词搜索标题、来源和正文关键词，留空点“搜索”可浏览全部 2,626 份资料。点击标题打开学校官网原文。
 
 ## 本地运行
 
-在项目目录使用 Python 3.11 运行以下命令。
+本地附带 10 份样例。在项目目录使用 Python 3.11 运行以下命令。
 
 ```bash
 python -m pip install -r requirements.txt
